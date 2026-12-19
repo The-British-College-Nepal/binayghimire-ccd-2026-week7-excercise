@@ -43,8 +43,9 @@ public class CalculatorController {
 
     @GetMapping("/api/divide")
     public ResponseEntity<Map<String, Object>> divide(@RequestParam double a, @RequestParam double b) {
-        // TODO (Step 2): Handle b == 0 cleanly by returning ResponseEntity.badRequest()
-        // with Map.of("error", "Cannot divide by zero") instead of crashing with HTTP 500!
+        if (b == 0) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Cannot divide by zero"));
+        }
         return ResponseEntity.ok(Map.of(
                 "operation", "divide",
                 "a", a,
