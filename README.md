@@ -3,63 +3,39 @@
 **The British College Nepal (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████░░░░░░░░░░░░] Step 1 of 3 (In Progress)
+Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
 ```
 
 ---
 
-> [!IMPORTANT]
-> ### 🏷️ Repository Creation & Naming Convention
-> 1. Click **"Use this template"** ➡️ **"Create a new repository"** at the top right.
-> 2. **Owner:** **`The-British-College-Nepal`** (or your own GitHub account).
-> 3. **Repository Name:**
->    ```text
->    <your-name>-ccd-2026-week7-exercise
->    ```
-> 4. **Visibility:** **Public** → click **"Create repository"**, then clone:
->    ```bash
->    git clone https://github.com/The-British-College-Nepal/<your-name>-ccd-2026-week7-exercise.git
->    cd <your-name>-ccd-2026-week7-exercise
->    ```
+## 🎉 Step 1 Complete! Now Fix `/api/divide` & Run the Java Client
 
 ---
 
-## 🎯 Lab Overview
-In this cross-platform Java PaaS lab (**works in VS Code, IntelliJ, or Terminal on Mac/Windows/Linux**), you will explore a Spring Boot RESTful web service, fix its error handling, run a Java 21 `HttpClient`, and deploy the JAR to **AWS Elastic Beanstalk (Corretto 21)**.
+## 📝 Step 2: Handle Divide-by-Zero Gracefully & Test `CalculatorClient`
 
----
-
-## 📝 Step 1: Explore Spring Boot & Add Health / Info Endpoints
-
-Open [`CalculatorApplication.java`](calculator-webservice/src/main/java/com/ccd/calculator/CalculatorApplication.java), [`CalculatorService.java`](calculator-webservice/src/main/java/com/ccd/calculator/CalculatorService.java), and [`CalculatorController.java`](calculator-webservice/src/main/java/com/ccd/calculator/CalculatorController.java).
-
-### Your Step 1 Tasks:
-1. Run `./start_exercise.sh` (or create branch `feature/step1-explore-spring`).
-2. In [`CalculatorController.java`](calculator-webservice/src/main/java/com/ccd/calculator/CalculatorController.java), implement the two `// TODO (Step 1)` endpoints:
-   * `@GetMapping("/")` returning HTTP 200 JSON:
-     ```java
-     @GetMapping("/")
-     public Map<String, String> health() {
-         return Map.of("status", "ok", "service", "ccd-week7-calculator");
-     }
-     ```
-   * `@GetMapping("/api/info")` returning HTTP 200 JSON:
-     ```java
-     @GetMapping("/api/info")
-     public Map<String, String> info() {
-         return Map.of("service", "calculator-webservice", "student", "Your Real Name");
-     }
-     ```
-3. **Run Step 1 tests locally:**
+1. Pull `main` and create your Step 2 branch:
    ```bash
-   mvn -f calculator-webservice/pom.xml test -Dtest=Step1ExploreServiceTest
+   git pull origin main
+   git checkout -b feature/step2-rest-client
    ```
-4. **Commit, Merge to `main` & Push:**
+2. Open [`CalculatorController.java`](calculator-webservice/src/main/java/com/ccd/calculator/CalculatorController.java) and update `divide(...)`:
+   * If `b == 0`, return `ResponseEntity.badRequest().body(Map.of("error", "Cannot divide by zero"))` instead of letting an unhandled exception return HTTP 500.
+3. Run all Spring Boot tests and compile the Java client:
+   ```bash
+   mvn -f calculator-webservice/pom.xml test
+   javac calculator-client/src/CalculatorClient.java
+   ```
+4. **Live Smoke Test (two terminals):**
+   * Terminal 1: `mvn -f calculator-webservice/pom.xml spring-boot:run`
+   * Test Postman collection: import `postman/JavaCalculator.postman_collection.json` and run all 4 requests.
+   * Terminal 2: `java -cp calculator-client/src CalculatorClient`
+5. **Commit, Merge to `main` & Push:**
    ```bash
    git add calculator-webservice/src/main/java/com/ccd/calculator/CalculatorController.java
-   git commit -m "feat(step1): add AWS EB health check and /api/info endpoints"
+   git commit -m "fix(step2): return HTTP 400 JSON on divide by zero"
    git checkout main
-   git merge feature/step1-explore-spring
+   git merge feature/step2-rest-client
    git push origin main
    ```
-5. Check GitHub **Actions**. When green, run `git pull origin main` to unlock **Step 2**!
+6. Wait for Actions to pass, then run `git pull origin main` to unlock **Step 3 (AWS Elastic Beanstalk)**!
