@@ -16,13 +16,15 @@ public class CalculatorController {
         this.service = service;
     }
 
-    // TODO (Step 1): Add @GetMapping("/") returning HTTP 200 JSON:
-    // {"status": "ok", "service": "ccd-week7-calculator"}
-    // AWS Elastic Beanstalk Load Balancer sends GET / for health checks.
+    @GetMapping("/")
+    public Map<String, String> health() {
+        return Map.of("status", "ok", "service", "ccd-week7-calculator");
+    }
 
-    // TODO (Step 1): Add @GetMapping("/api/info") returning HTTP 200 JSON:
-    // {"service": "calculator-webservice", "student": "<Your Name>"}
-    // Make sure "student" is NOT empty and does not contain "TODO".
+    @GetMapping("/api/info")
+    public Map<String, String> info() {
+        return Map.of("service", "calculator-webservice", "student", "Binay Ghimire");
+    }
 
     @GetMapping("/api/add")
     public Map<String, Object> add(@RequestParam double a, @RequestParam double b) {
