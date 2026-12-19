@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "CCD Week 7 - Java Spring Boot Calculator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (/)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "2. Service Info (/api/info)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/info" }
+    },
+    {
+      "name": "3. Add (10 + 5)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/add?a=10&b=5" }
+    },
+    {
+      "name": "4. Divide by Zero (400 Expected)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/divide?a=10&b=0" }
+    }
+  ]
+}
