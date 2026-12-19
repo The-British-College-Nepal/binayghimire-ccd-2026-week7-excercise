@@ -3,39 +3,36 @@
 **The British College Nepal (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (Final Step)
 ```
 
 ---
 
-## 🎉 Step 1 Complete! Now Fix `/api/divide` & Run the Java Client
+## 🚀 Step 3: Deploy Spring Boot JAR to AWS Elastic Beanstalk (Corretto 21)
 
----
+### 1. Package the Executable JAR
+```bash
+mvn -f calculator-webservice/pom.xml clean package
+```
+Verify the JAR exists at `calculator-webservice/target/calculator-webservice-1.0.0.jar`.
 
-## 📝 Step 2: Handle Divide-by-Zero Gracefully & Test `CalculatorClient`
+### 2. Deploy in AWS Console
+1. Open **AWS Console → Elastic Beanstalk → Create application / environment**.
+2. **Environment tier:** `Web server environment` · **Presets:** `Single instance (free tier eligible)`.
+3. **Platform:** `Java` → **Platform branch:** `Corretto 21 running on 64bit Amazon Linux 2023`.
+4. **Application code:** Select **Upload your code** and upload `calculator-webservice/target/calculator-webservice-1.0.0.jar`.
+5. Wait for **Health: Ok**, then open:
+   * `http://<your-eb-domain>/`
+   * `http://<your-eb-domain>/api/info`
+6. Run `java -cp calculator-client/src CalculatorClient` and enter `http://<your-eb-domain>` to test all 4 REST endpoints live on AWS!
+7. **Clean up:** In Elastic Beanstalk Console, **Actions → Terminate environment** and delete the application.
 
-1. Pull `main` and create your Step 2 branch:
+### 3. Record Evidence & Push
+1. Fill out every `TODO` in [`AWS_DEPLOYMENT.md`](AWS_DEPLOYMENT.md).
+2. Commit and push to `main`:
    ```bash
-   git pull origin main
-   git checkout -b feature/step2-rest-client
-   ```
-2. Open [`CalculatorController.java`](calculator-webservice/src/main/java/com/ccd/calculator/CalculatorController.java) and update `divide(...)`:
-   * If `b == 0`, return `ResponseEntity.badRequest().body(Map.of("error", "Cannot divide by zero"))` instead of letting an unhandled exception return HTTP 500.
-3. Run all Spring Boot tests and compile the Java client:
-   ```bash
-   mvn -f calculator-webservice/pom.xml test
-   javac calculator-client/src/CalculatorClient.java
-   ```
-4. **Live Smoke Test (two terminals):**
-   * Terminal 1: `mvn -f calculator-webservice/pom.xml spring-boot:run`
-   * Test Postman collection: import `postman/JavaCalculator.postman_collection.json` and run all 4 requests.
-   * Terminal 2: `java -cp calculator-client/src CalculatorClient`
-5. **Commit, Merge to `main` & Push:**
-   ```bash
-   git add calculator-webservice/src/main/java/com/ccd/calculator/CalculatorController.java
-   git commit -m "fix(step2): return HTTP 400 JSON on divide by zero"
-   git checkout main
-   git merge feature/step2-rest-client
+   git add AWS_DEPLOYMENT.md
+   git commit -m "docs(step3): add Week 7 AWS Elastic Beanstalk deployment evidence"
    git push origin main
    ```
-6. Wait for Actions to pass, then run `git pull origin main` to unlock **Step 3 (AWS Elastic Beanstalk)**!
+3. Pull `main` after Actions finishes to unlock your completion badge!
